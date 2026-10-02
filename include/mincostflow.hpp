@@ -746,22 +746,22 @@ namespace Designar
                 return false;
             }
 
+            FixedArray<real_t> net_flow(n + 1);
+
+            for (nat_t k = 0; k <= n; ++k)
+            {
+                net_flow[k] = 0.0;
+            }
+
+            for (nat_t i = 0; i < total; ++i)
+            {
+                net_flow[arc_src[i]] += arc_flow[i];
+                net_flow[arc_tgt[i]] -= arc_flow[i];
+            }
+
             for (nat_t k = 0; k < n; ++k)
             {
-                real_t net = 0.0;
-
-                for (nat_t i = 0; i < total; ++i)
-                {
-                    if (arc_src[i] == k)
-                    {
-                        net += arc_flow[i];
-                    }
-
-                    if (arc_tgt[i] == k)
-                    {
-                        net -= arc_flow[i];
-                    }
-                }
+                real_t net = net_flow[k];
 
                 if (std::fabs(net - node_balance[k]) > 1e-4)
                 {
